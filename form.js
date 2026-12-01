@@ -15,8 +15,11 @@ function validateName() {
 
     const validityState = nameInput.validity;
 
-    if (validityState.valueMissing || validityState.tooShort) {
+    if (validityState.valueMissing) {
         nameInput.setCustomValidity("Please enter your name.");
+    }
+    else if (validityState.tooShort) {
+        nameInput.setCustomValidity("Please enter your name at least 1 character long.");
     }
 
     if (nameInput.validity.valid) {
@@ -95,6 +98,8 @@ commentsInput.addEventListener('input', () => {
     commentsInput.setCustomValidity('');
     updateCharacterCount();
 });
+
+updateCharacterCount();
 
 /* Comments Character Counting */
 function updateCharacterCount() {
