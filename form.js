@@ -4,7 +4,11 @@ const commentsInput = document.querySelector('#comments');
 const nameError = document.querySelector('#name_error');
 const emailError = document.querySelector('#email_error');
 const commentsError = document.querySelector('#comments_error');
+const commentsMaxLength = commentsInput.maxLength;
+const warningThreshold = 100;
+const charCount = document.querySelector('#char_count');
 
+/* Name Validation */
 function validateName() {
     const validityState = nameInput.validity;
 
@@ -31,6 +35,7 @@ nameInput.addEventListener('input', () => {
     nameInput.setCustomValidity('');
 });
 
+/* Email Validation */
 function validateEmail() {
     const validityState = emailInput.validity;
 
@@ -57,6 +62,7 @@ emailInput.addEventListener('input', () => {
     emailInput.setCustomValidity('');
 });
 
+/* Comments Validation */
 function validateComments() {
     const validityState = commentsInput.validity;
 
@@ -81,4 +87,25 @@ commentsInput.addEventListener('change', () => validateComments());
 
 commentsInput.addEventListener('input', () => {
     commentsInput.setCustomValidity('');
+    updateCharacterCount();
 });
+
+/* Comments Character Counting */
+function updateCharacterCount() {
+    const remaining = commentsMaxLength - commentsInput.value.length;
+
+    if (remaining === 0) {
+        charCount.textContent = 'You have reached the character limit for a message.';
+        charCount.classList.add('limit_reached');
+        charCount.classList.remove('near_limit');
+    }
+    else if (remaining <= warningThreshold) {
+        charCount.textContent = `${remaining} characters remaining. You are approaching the character limit for a message.`;
+        charCount.classList.add('near_limit');
+        charCount.classList.remove('limit_reached');
+    }
+    else {
+        charCount.textContent = `${remaining} characters remaining.`;
+        charCount.classList.remove('near_limit', 'limit_reached');
+    }
+}

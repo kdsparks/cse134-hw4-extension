@@ -116,6 +116,14 @@
     color: var(--text);
   }
 
+  #char_count.near_limit {
+    font-style: italic;
+  }
+
+  #char_count.limit_reached {
+    font-weight: bold;
+  }
+
   fun-fact {
     --fact-background-color: var(--text-background, hsla(161, 21%, 64%, 0.5));
     --fact-border-color: var(--text-accent-two, hsl(25, 77%, 10%));
