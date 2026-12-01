@@ -1,28 +1,32 @@
-const nameInput = document.getElementById('name');
-const emailInput = document.getElementById('email');
-const commentsInput = document.getElementById('comments');
-const errorMsg = document.getElementById('error_msg');
-const infoMsg = document.getElementById('info_msg');
+const nameInput = document.querySelector('#name');
+const emailInput = document.querySelector('#email');
+const commentsInput = document.querySelector('#comments');
+const nameError = document.querySelector('#name_error');
+const emailError = document.querySelector('#email_error');
+const commentsError = document.querySelector('#comments_error');
 
 function validateName() {
     const validityState = nameInput.validity;
 
-    if (validityState.valueMissing || validityState.rangeUnderflow) {
+    // Clear any previous tips for invalid input
+    nameInput.setCustomValidity('');
+
+    if (validityState.valueMissing || validityState.tooShort) {
         nameInput.setCustomValidity("Please enter your name.");
     }
+
+    if (nameInput.validity.valid) {
+        nameError.textContent = '';
+    }
     else {
-        nameInput.setCustomValidity('');
+        nameError.textContent = `Name: ${nameInput.validationMessage}`;
     }
 
     return nameInput.checkValidity();
 }
 
-nameInput.addEventListener('blur', () => validateName());
+nameInput.addEventListener('change', () => validateName());
 
-nameInput.addEventListener('input', (e) => {
+nameInput.addEventListener('input', () => {
     nameInput.setCustomValidity('');
-});
-
-nameInput.addEventListener('invalid', (e) => {
-    errorMsg.appendChild(document.createElement('p')).textContent = 'Name: Please enter your name.';
 });
