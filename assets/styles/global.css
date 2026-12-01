@@ -177,10 +177,8 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @layer base {
-    a { transition: color 0.2s; }
-  }
+@view-transition {
+  navigation: auto;
 }
 
 @media screen and (max-width: 300px) {
