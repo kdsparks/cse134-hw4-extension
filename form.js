@@ -10,10 +10,10 @@ const charCount = document.querySelector('#char_count');
 
 /* Name Validation */
 function validateName() {
-    const validityState = nameInput.validity;
-
     // Clear any previous tips for invalid input
     nameInput.setCustomValidity('');
+
+    const validityState = nameInput.validity;
 
     if (validityState.valueMissing || validityState.tooShort) {
         nameInput.setCustomValidity("Please enter your name.");
@@ -37,13 +37,16 @@ nameInput.addEventListener('input', () => {
 
 /* Email Validation */
 function validateEmail() {
-    const validityState = emailInput.validity;
-
-    // Clear any previous tips for invalid input
+     // Clear any previous tips for invalid input
     emailInput.setCustomValidity('');
+
+    const validityState = emailInput.validity;
 
     if (validityState.valueMissing) {
         emailInput.setCustomValidity("Please enter your email address.");
+    }
+    else if (validityState.typeMismatch) {
+        emailInput.setCustomValidity('Please enter a valid email address (example: me@example.com).');
     }
 
     if (emailInput.validity.valid) {
@@ -53,7 +56,7 @@ function validateEmail() {
         emailError.textContent = `Email: ${emailInput.validationMessage}`;
     }
 
-    return emailInput.validity.valid
+    return emailInput.validity.valid;
 }
 
 emailInput.addEventListener('change', () => validateEmail());
@@ -64,13 +67,16 @@ emailInput.addEventListener('input', () => {
 
 /* Comments Validation */
 function validateComments() {
-    const validityState = commentsInput.validity;
-
     // Clear any previous tips for invalid input
     commentsInput.setCustomValidity('');
 
+    const validityState = commentsInput.validity;
+
     if (validityState.valueMissing) {
         commentsInput.setCustomValidity("Please enter a message to send to me.");
+    }
+    else if (validityState.tooShort) {
+        commentsInput.setCustomValidity('Please enter a message at least 10 characters long.');
     }
 
     if (commentsInput.validity.valid) {
