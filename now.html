@@ -19,6 +19,11 @@
     </script>
     <style>
         @view-transition{navigation: auto;}
+        @media(prefers-reduced-motion: reduce) {
+            ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+                animation: none;
+            }
+        }
     </style>
     <link rel="stylesheet" href="assets/styles/global.css">
     <script defer type="module" src="script.js"></script>

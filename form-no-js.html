@@ -6,6 +6,11 @@
     <title>Form Without JavaScript</title>
     <style>
         @view-transition{navigation: auto;}
+        @media(prefers-reduced-motion: reduce) {
+            ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+                animation: none;
+            }
+        }
     </style>
     <link rel="stylesheet" href="assets/styles/global.css">
     <link rel="expect" href="#lead-content" blocking="render">
