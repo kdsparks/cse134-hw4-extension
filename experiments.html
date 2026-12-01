@@ -5,6 +5,14 @@
     <title>Document</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
+        try {
+            document.documentElement.dataset.theme = localStorage.getItem('theme');
+        }
+        catch (error) {
+            document.documentElement.dataset.theme = 'light';
+        }
+    </script>
+    <script>
         window.addEventListener('load', function() {
             let canvas = document.getElementById('canvas');
             let context = canvas.getContext('2d');
@@ -12,6 +20,7 @@
             context.fillRect(5, 50, 20, 80);
         })
     </script>
+    <script defer type="module" src="script.js"></script>
 </head>
 <body>
     <header>
