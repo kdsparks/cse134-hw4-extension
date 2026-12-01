@@ -11,6 +11,7 @@
 @layer tokens {
   :root {
     --text: hsl(160, 69%, 10%);
+    --input-text: hsl(160, 69%, 10%);
     --surface: hsl(60, 22%, 96%);
     --text-accent: hsl(160, 53%, 21%);
     --text-background: hsla(161, 21%, 64%, 0.5);
@@ -73,7 +74,7 @@
   input {
     padding: var(--small-space);
     background-color: var(--surface);
-    color: var(--text);
+    color: var(--input-text);
     border-style: solid;
     border-radius: var(--radius);
   }
@@ -92,13 +93,13 @@
 
   textarea {
     background-color: var(--surface);
+    color: var(--input-text);
     border-width: var(--regular-stroke);
     border-radius: var(--radius);
   }
   
   textarea:required {
     background-color: var(--highlight);
-    color: var(--text);
   }
   
   textarea:user-invalid {
