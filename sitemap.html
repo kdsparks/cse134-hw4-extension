@@ -9,7 +9,7 @@
             theme-toggle {display: none;}
         </style>
     </noscript>
-    <script>
+    <script blocking="render">
         try {
             document.documentElement.dataset.theme = localStorage.getItem('theme');
         }
@@ -17,8 +17,12 @@
             document.documentElement.dataset.theme = 'light';
         }
     </script>
+    <style>
+        @view-transition{navigation: auto;}
+    </style>
     <link rel="stylesheet" href="assets/styles/global.css">
     <script defer type="module" src="script.js"></script>
+    <link rel="expect" href="#lead-content" blocking="render">
 </head>
 <body>
     <header>
@@ -40,7 +44,7 @@
     <main>
         <hgroup>
             <h1>Sitemap</h1>
-            <p>Here is a tree of all the pages on this site</p>
+            <p id="lead-content">Here is a tree of all the pages on this site</p>
         </hgroup>
         <section>
             <h2>Primary pages</h2>

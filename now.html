@@ -9,7 +9,7 @@
             theme-toggle {display: none;}
         </style>
     </noscript>
-    <script>
+    <script blocking="render">
         try {
             document.documentElement.dataset.theme = localStorage.getItem('theme');
         }
@@ -17,8 +17,12 @@
             document.documentElement.dataset.theme = 'light';
         }
     </script>
+    <style>
+        @view-transition{navigation: auto;}
+    </style>
     <link rel="stylesheet" href="assets/styles/global.css">
     <script defer type="module" src="script.js"></script>
+    <link rel="expect" href="#lead-content" blocking="render">
 </head>
 <body>
     <header>
@@ -41,7 +45,7 @@
         <h1>As of late...</h1>
         <section id="articles">
             <h2>What I've been up to</h2>
-            <article id="article1">
+            <article id="article1" id="lead-content">
                 <h3>Antenna Building</h3>
                 <p>Lately I've been working on a <i>quarter wave ground plane</i> antenna.</p>
                 <div>My next steps:</div>

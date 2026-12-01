@@ -9,7 +9,7 @@
             theme-toggle {display: none;}
         </style>
     </noscript>
-    <script>
+    <script blocking="render">
         try {
             document.documentElement.dataset.theme = localStorage.getItem('theme');
         }
@@ -17,9 +17,13 @@
             document.documentElement.dataset.theme = 'light';
         }
     </script>
+    <style>
+        @view-transition{navigation: auto;}
+    </style>
     <link rel="stylesheet" href="assets/styles/global.css">
     <script defer type="module" src="script.js"></script>
-    <script defer type="module" src="form.js"></script>
+    <script defer type="module" src="form.js" blocking="render"></script>
+    <link rel="expect" href="#lead-content" blocking="render">
 </head>
 <body>
     <header>
@@ -38,7 +42,7 @@
             <button>Change Theme</button>
         </theme-toggle>
     </header>
-    <hgroup>
+    <hgroup id="lead-content">
         <h1>Contact Me</h1>
         <p>Feel free to get in touch if you have any questions or things you'd like to share.</p>
     </hgroup>

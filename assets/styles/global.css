@@ -177,10 +177,6 @@
   }
 }
 
-@view-transition {
-  navigation: auto;
-}
-
 @media screen and (max-width: 300px) {
   h1 {
     font-size: 2rem;

@@ -9,7 +9,7 @@
             theme-toggle {display: none;}
         </style>
     </noscript>
-    <script>
+    <script blocking="render">
         try {
             document.documentElement.dataset.theme = localStorage.getItem('theme');
         }
@@ -17,9 +17,13 @@
             document.documentElement.dataset.theme = 'light';
         }
     </script>
+    <style>
+        @view-transition{navigation: auto;}
+    </style>
     <link rel="stylesheet" href="assets/styles/global.css">
     <script defer type="module" src="script.js"></script>
-    <script defer type="module" src="facts.js"></script>
+    <script defer type="module" src="facts.js" blocking="render"></script>
+    <link rel="expect" href="#lead-content" blocking="render">
 </head>
 <body>
     <header>
@@ -41,7 +45,7 @@
     <main>
         <h1>Cadie Sparks</h1>
         <h2>Welcome to my site</h2>
-        <p>This page is under construction while I figure out what content to feature here. For now the about page is moreso my "homepage".</p>
+        <p id="lead-content">This page is under construction while I figure out what content to feature here. For now the about page is moreso my "homepage".</p>
         <noscript>Enable JavaScript to load live data for this widget.</noscript>
         <fun-fact></fun-fact>
         <button id="toggle">Toggle source</button>

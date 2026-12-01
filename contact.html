@@ -9,7 +9,7 @@
             theme-toggle {display: none;}
         </style>
     </noscript>
-    <script>
+    <script blocking="render">
         try {
             document.documentElement.dataset.theme = localStorage.getItem('theme');
         }
@@ -17,8 +17,12 @@
             document.documentElement.dataset.theme = 'light';
         }
     </script>
+    <style>
+        @view-transition{navigation: auto;}
+    </style>
     <link rel="stylesheet" href="assets/styles/global.css">
     <script defer type="module" src="script.js"></script>
+    <link rel="expect" href="#lead-content" blocking="render">
 </head>
 <body>
     <header>
@@ -40,7 +44,7 @@
     <main>
         <h1>Let's talk!</h1>
         <p>The best way to reach me directly is by <a href="mailto:cadiesparks@gmail.com">email</a>. Whether you want to chat about a project, a shared interest, or something you're working on and excited to share, feel free to reach out. I monitor my email the most and will do my best to get back to you.</p>
-        <section>
+        <section id="lead-content">
             <hgroup>
                 <h2>Around the web</h2>
                 <p>A few places you can find me.</p>

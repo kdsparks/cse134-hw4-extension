@@ -9,7 +9,7 @@
             theme-toggle {display: none;}
         </style>
     </noscript>
-    <script>
+    <script blocking="render">
         try {
             document.documentElement.dataset.theme = localStorage.getItem('theme');
         }
@@ -17,8 +17,12 @@
             document.documentElement.dataset.theme = 'light';
         }
     </script>
+    <style>
+        @view-transition{navigation: auto;}
+    </style>
     <link rel="stylesheet" href="assets/styles/global.css">
     <script defer type="module" src="script.js"></script>
+    <link rel="expect" href="#lead-content" blocking="render">
 </head>
 <body>
     <header>
@@ -39,7 +43,7 @@
     </header>
     <main>
         <h1>About me</h1>
-        <section>
+        <section id="lead-content">
             <h2>Cadie Sparks</h2>
             <ipa>/keɪɾi spɑɹks/</ipa>
             <p>Hello! My name is Cadie and I'm a computer science student at UC San Diego. I like figuring out how things work and seeing what I can build of my own.</p>
