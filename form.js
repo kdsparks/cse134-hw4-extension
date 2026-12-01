@@ -22,11 +22,37 @@ function validateName() {
         nameError.textContent = `Name: ${nameInput.validationMessage}`;
     }
 
-    return nameInput.checkValidity();
+    return nameInput.validity.valid;
 }
 
 nameInput.addEventListener('change', () => validateName());
 
 nameInput.addEventListener('input', () => {
     nameInput.setCustomValidity('');
+});
+
+function validateEmail() {
+    const validityState = emailInput.validity;
+
+    // Clear any previous tips for invalid input
+    emailInput.setCustomValidity('');
+
+    if (validityState.valueMissing) {
+        emailInput.setCustomValidity("Please enter your email address.");
+    }
+
+    if (emailInput.validity.valid) {
+        emailError.textContent = '';
+    }
+    else {
+        emailError.textContent = `Email: ${emailInput.validationMessage}`;
+    }
+
+    return emailInput.validity.valid
+}
+
+emailInput.addEventListener('change', () => validateEmail());
+
+emailInput.addEventListener('input', () => {
+    emailInput.setCustomValidity('');
 });
