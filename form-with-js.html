@@ -61,12 +61,12 @@
         <label for="possible_bot"></label>
         <input type="hidden" name="possible_bot" id="possible_bot" value="true">
         <error-message aria-live="polite">
-            <p id="name_error"></p>
-            <p id="email_error"></p>
-            <p id="comments_error"></p>
+            <p id="name_error" role="status"></p>
+            <p id="email_error" role="status"></p>
+            <p id="comments_error" role="status"></p>
         </error-message>
         <info-message>
-            <p id="char_count"></p>
+            <p id="char_count" role="status"></p>
         </info-message>
         <button type="submit">Send Message</button>
     </form>
