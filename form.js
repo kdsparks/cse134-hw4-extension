@@ -56,3 +56,29 @@ emailInput.addEventListener('change', () => validateEmail());
 emailInput.addEventListener('input', () => {
     emailInput.setCustomValidity('');
 });
+
+function validateComments() {
+    const validityState = commentsInput.validity;
+
+    // Clear any previous tips for invalid input
+    commentsInput.setCustomValidity('');
+
+    if (validityState.valueMissing) {
+        commentsInput.setCustomValidity("Please enter a message to send to me.");
+    }
+
+    if (commentsInput.validity.valid) {
+        commentsError.textContent = '';
+    }
+    else {
+        commentsError.textContent = `Comments: ${commentsInput.validationMessage}`;
+    }
+
+    return commentsInput.validity.valid
+}
+
+commentsInput.addEventListener('change', () => validateComments());
+
+commentsInput.addEventListener('input', () => {
+    commentsInput.setCustomValidity('');
+});
